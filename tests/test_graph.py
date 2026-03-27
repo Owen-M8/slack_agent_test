@@ -173,10 +173,12 @@ class TestConfigLoading:
 
 
 class TestGraphBuild:
-    @patch("src.graph.get_chat_model")
-    def test_graph_builds_without_error(self, mock_model):
+    @patch("src.agents.base.get_chat_model")
+    @patch("src.supervisor.get_chat_model")
+    def test_graph_builds_without_error(self, mock_supervisor_model, mock_agent_model):
         """Verify the graph compiles without needing real API keys."""
-        mock_model.return_value = MagicMock()
+        mock_supervisor_model.return_value = MagicMock()
+        mock_agent_model.return_value = MagicMock()
         from src.graph import build_graph
         graph, metadata = build_graph()
         assert graph is not None
