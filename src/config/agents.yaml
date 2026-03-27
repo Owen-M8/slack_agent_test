@@ -1,0 +1,39 @@
+# Agent Definitions
+# -----------------
+# Each agent is a specialist that the supervisor can delegate to.
+# Modify this file to add, remove, or reconfigure agents without code changes.
+#
+# Fields:
+#   name:        Unique identifier (must match the Python class if using custom agents)
+#   description: What the supervisor tells the LLM this agent does (used for routing)
+#   enabled:     Whether this agent is available for routing
+#   model:       Override the default model for this agent (optional)
+#   tools:       List of tool names this agent can use (from tools/registry.py)
+#   system_prompt_override: Replace the default system prompt (optional)
+
+agents:
+  - name: research
+    description: >
+      Finds information, answers factual questions, and summarizes topics.
+      Good for: lookups, explanations, comparisons, background research.
+    enabled: true
+    tools: []
+
+  - name: writer
+    description: >
+      Writes, edits, and refines text content.
+      Good for: drafting messages, blog posts, documentation, rewording.
+    enabled: true
+    tools: []
+
+  - name: coder
+    description: >
+      Generates, explains, and debugs code.
+      Good for: code snippets, debugging help, architecture suggestions.
+    enabled: false  # Disabled by default — enable when ready
+    tools: []
+
+# To add a new agent:
+# 1. Add an entry here
+# 2. Optionally create a custom class in src/agents/ (otherwise BaseAgent is used)
+# 3. Restart the bot

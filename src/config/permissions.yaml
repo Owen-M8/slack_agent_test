@@ -1,0 +1,42 @@
+# Permission Matrix
+# -----------------
+# Controls what agents are allowed to do. Defaults apply to all agents
+# unless overridden per-agent.
+#
+# Philosophy: START WITH NOTHING ENABLED. Grant permissions explicitly
+# as you gain confidence in each agent's behavior.
+
+defaults:
+  # Communication
+  can_send_messages: true       # Can the agent respond in Slack?
+  can_send_dm: false            # Can the agent DM users directly?
+  can_react: false              # Can the agent add emoji reactions?
+
+  # Data access
+  can_read_channels: false      # Can the agent read channel history?
+  can_read_threads: false       # Can the agent read thread context?
+  can_search_messages: false    # Can the agent search Slack messages?
+
+  # Actions
+  can_modify_files: false       # Can the agent create/upload files?
+  can_call_apis: false          # Can the agent make external API calls?
+  can_execute_code: false       # Can the agent run code?
+
+  # Governance
+  requires_approval: true       # Require human approval before acting?
+  max_response_length: 2000     # Max chars in a single response
+  rate_limit_per_minute: 10     # Max invocations per minute
+
+# Per-agent overrides
+overrides:
+  research:
+    can_read_threads: true      # Needs thread context to answer well
+    requires_approval: false    # Low-risk, let it respond freely
+
+  writer:
+    requires_approval: false    # Low-risk text generation
+    max_response_length: 4000   # Writers need more room
+
+  coder:
+    can_execute_code: false     # NEVER auto-execute, even if enabled
+    requires_approval: true     # Always review code suggestions
